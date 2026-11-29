@@ -3,8 +3,8 @@ name: ship-it
 description: >-
   Gets the agent's own change ready for a pull request: tidy, blast radius, an
   adversarial pass, a planning-doc audit, doc-sync, then logical commits. Use
-  when the user types /ship-it.
-disable-model-invocation: true
+  when the change is ready to ship, the user asks to prepare a PR, or types
+  /ship-it.
 ---
 
 # Ship it
