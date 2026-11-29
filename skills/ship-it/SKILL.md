@@ -1,22 +1,17 @@
 ---
 name: ship-it
 description: >-
-  Hands a finished change to a new agent with a clean context, which gets it
-  ready for a pull request: tidy, blast radius, an adversarial pass, a
-  planning-doc audit, doc-sync, then logical commits. The agent that wrote
-  the change never runs it. Use when the change is ready to ship, the user
-  asks to prepare a PR, or types /ship-it.
+  Gets a change ready for a pull request in a fresh agent: tidy, blast radius,
+  an adversarial pass, a planning-doc audit, doc-sync, then logical commits.
+  Use when the change is ready to ship, the user asks to prepare a PR, or
+  types /ship-it.
 context: fork
 background: false
 ---
 
 # Ship it
 
-Ship-it runs in a new agent with a clean context. The agent that wrote the change never runs it.
-
-If you wrote the change, start one subagent and stop. Tell it to run this skill. Give it the branch and nothing else: not why you wrote the change, not what you meant, not what you already checked. It reads the diff itself. When it finishes, report its Note and nothing more. Do not run the steps below.
-
-If you did not write the change, you are that agent. Run the steps below. Do not start another subagent.
+If you wrote this change, start one subagent with a clean context, give it only the branch, and have it run the steps below; otherwise run them yourself.
 
 Run every step that changes a file before committing, with doc-sync last of them, once the code is final, so each commit carries its own doc fixes. Lint and format belong to the repo's hooks, which run on each commit. Ship-it reports to the user in the Note alone, built from each step's report; it does not push or write the PR description.
 
