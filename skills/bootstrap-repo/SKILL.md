@@ -38,7 +38,7 @@ Run in the target repo. Do not edit product code, except the path fixes in step 
 
    - **Keep in the root AGENTS.md:** repo-wide commands, environment setup, and hard constraints, paths never to commit, and the root part of each heading in step 6. One copy, under its heading, as one line or a short list. Cut the explanation, examples, and sample code around a kept fact unless they are a command.
    - **Move to the area's `AGENTS.md`:** any fact only that area needs, such as its setup, its scripts, and its part of the headings in step 6.
-   - **Split each README** by `base.md`, and move its measurements to a spike write-up.
+   - **Split each README** by `base.md`, and move its measurements to a spike write-up. Runbooks a person runs stay in the README.
    - **Move to a skill:** a step-by-step procedure for one area, such as a schema change. Put it in `.agents/skills/<name>/SKILL.md` with a description that says when it applies.
    - **Hand to doc-steward in step 8:** plans, goals, decisions, and write-ups of how the whole system fits together. Set them aside; they never stay in `AGENTS.md`.
    - **Cut:** anything `base.md` or `style.md` already says, generic advice any agent already follows, a fact the code shows is false, and a second copy of a fact.
