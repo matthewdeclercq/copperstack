@@ -1,6 +1,6 @@
 # copperstack
 
-A plugin of agent skills for Claude Code and Cursor.
+A plugin of agent skills for Claude Code and Grok Build.
 
 ## Release
 
