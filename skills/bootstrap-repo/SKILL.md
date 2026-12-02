@@ -42,7 +42,7 @@ Run in the target repo. Do not edit product code, except the path fixes in step 
    - `Code roots`: one list item per path prefix that counts as code, tests included. Never docs.
    - `Testing defaults`: three list items. `What to test`: the kinds of test the repo already writes and what they lock. `Where tests go`: the placement the existing tests follow. `Owner-rank`: tests guarding auth, money, data loss, persistence formats, or a regression named after a bug, by path. An area whose tests differ gets `Testing defaults` in its `AGENTS.md`, with only what differs.
 
-7. **No CLAUDE.md.** A `CLAUDE.md` makes Claude Code skip `AGENTS.md`. Remove the root `CLAUDE.md` and `.claude/CLAUDE.md`, a symlink an older run left included. Leave a personal `CLAUDE.local.md`.
+7. **No CLAUDE.md.** A `CLAUDE.md` makes Claude Code skip `AGENTS.md`. Remove the root `CLAUDE.md` and `.claude/CLAUDE.md`, symlinks included. Leave a personal `CLAUDE.local.md`.
 
 8. **Docs.** Run [doc-steward](../doc-steward/SKILL.md)'s Bootstrap. It asks whether the repo wants planning docs when it has none. Give it what step 4 set aside, to place in the docs its map names, checking each fact against the code. With planning docs off, set-aside plans, open work, and decisions have no home: cut them, and list each in the report in one line for the owner to move to wherever they track work. It writes only the docs the repo lacks and never replaces one that exists.
 

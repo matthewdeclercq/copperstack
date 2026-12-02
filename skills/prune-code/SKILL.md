@@ -40,7 +40,7 @@ Statuses: `candidate`, `safe-to-remove`, `changed`, `validated`, `deferred`, `re
 
 ## Fan out
 
-Fan out when the scope covers two or more `File layout` areas, one area is too big to prove alone, the change adds or removes fixture files (one slice proves each remaining file still has a reader), or it is a broad cruft pass. Launch read-only explorers together, one per `File layout` area. Each returns a candidate table. Paste the surface, the loop, and the proof traps into each explorer's prompt.
+Fan out when the scope covers two or more `File layout` areas, one area is too big to prove alone, the change adds or removes fixture files (one slice proves each remaining file still has a reader). Launch read-only explorers together, one per `File layout` area. Each returns a candidate table. Paste the surface, the loop, and the proof traps into each explorer's prompt.
 
 ## Report
 

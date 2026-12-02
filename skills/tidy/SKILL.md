@@ -9,7 +9,7 @@ Look only at what this task changed, not the whole codebase.
 
 1. Find the change: uncommitted edits and new files, plus the commits since this branch split from the default branch (`origin/HEAD`).
 2. Look for:
-   - Dead code: unused functions, parameters, imports, or leftovers from earlier tries.
+   - Dead code: unused functions, parameters, or imports.
    - Debris: debug prints, temp files, scratch scripts, TODOs added this session.
    - Anything the base rule's Comments and Code quality sections forbid.
    - Comments the change made untrue. Leave docs alone.

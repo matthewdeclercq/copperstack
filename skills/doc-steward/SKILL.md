@@ -33,7 +33,7 @@ Under the table, with planning docs on: the feature ID scheme, a prefix and the 
 
 **Gather**, with planning docs on. Open work listed outside the backlog, such as a README's known gaps, open items, or not-included list, moves into the backlog as `P3` rows with new IDs (rule 3). List them in the report so the owner can set priorities. Leave a one-line link where the list was. An item that says the product never does something is a decision, not open work: leave it and name it in the report.
 
-**Fold goals.** Copperstack no longer keeps a goals doc. When the repo has one, move into each open goal's backlog rows any acceptance fact its command block holds that the rows lack. Rename the backlog's `Status` column to `Priority`: rows a goal queued (`Open`) become `P1`, `Later` rows `P2`. Delete the goals doc, its map row, and any goal command block limit line, and point every link to it at the backlog. Name in the report what moved, so the owner can adjust priorities.
+**Fold goals.** When the repo has a goals doc, move into each open goal's backlog rows any acceptance fact its command block holds that the rows lack. Rename the backlog's `Status` column to `Priority`: rows a goal queued (`Open`) become `P1`, `Later` rows `P2`. Delete the goals doc, its map row, and any goal command block limit line, and point every link to it at the backlog. Name in the report what moved, so the owner can adjust priorities.
 
 **Prove.** Every home path exists. No skills folder holds the map. Every type and path a drafted architecture doc names exists in the code. No doc restates a fact another doc owns.
 
