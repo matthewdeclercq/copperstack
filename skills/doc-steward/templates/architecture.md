@@ -2,7 +2,7 @@
 
 System shape, data flow, and technical decisions that should last. This is the map; the code is the detail. Open the types a diagram names for how each one works.
 
-Product rules: <decision doc>. Inventory: <backlog doc> (unbuilt), <shipped doc> (built). Queue: <goals doc>. Build and file layout: <AGENTS.md>.
+Product rules: <decision doc>. Inventory: <backlog doc> (unbuilt), <shipped doc> (built). Build and file layout: <AGENTS.md>.
 
 If this file and the code disagree on a fact (a type, a path, what ships), the code wins. Fix this file.
 
@@ -68,4 +68,4 @@ Code shape: libraries, module cuts, runtime patterns. Product hard lines live in
 | Decision | Why | Refused |
 |----------|-----|---------|
 
-Open work lives in <goals doc>. Superseded designs: <dropped-design doc>.
+Open work lives in <backlog doc>. Superseded designs: <dropped-design doc>.

@@ -36,7 +36,7 @@ Defer layer moves, new dependencies, persistence changes, and product-scope chan
 | C-1 | helper under the old name | no refs; the caller uses the other helper | validated |
 ```
 
-Statuses: `candidate`, `safe-to-remove`, `changed`, `validated`, `deferred`, `rejected`. A cleanup that spans a goal keeps deferred refactors and next steps in the ledger too.
+Statuses: `candidate`, `safe-to-remove`, `changed`, `validated`, `deferred`, `rejected`. A cleanup that spans more than one session keeps deferred refactors and next steps in the ledger too.
 
 ## Comments
 
