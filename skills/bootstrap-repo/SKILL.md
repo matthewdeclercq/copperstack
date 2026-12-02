@@ -4,8 +4,8 @@ description: >-
   Writes the shared copperstack base rule, and the response style when asked, into a repo for
   Claude Code, Grok Build, Cursor, or any mix, folds every agent instruction file into a lean
   root AGENTS.md and one per area, moves every skill into .agents/skills/, drafts the AGENTS.md
-  headings copperstack skills read from the code, sets up the planning docs
-  through doc-steward, and links it all for each tool.
+  headings copperstack skills read from the code, sets up the doc map and,
+  when wanted, the planning docs through doc-steward, and links it all for each tool.
   Use when the user asks to install the base rule or run bootstrap-repo.
 disable-model-invocation: true
 ---
@@ -44,12 +44,12 @@ Run in the target repo. Do not edit product code, except the path fixes in step 
 
 7. **No CLAUDE.md.** A `CLAUDE.md` makes Claude Code skip `AGENTS.md`. Remove the root `CLAUDE.md` and `.claude/CLAUDE.md`, a symlink an older run left included. Leave a personal `CLAUDE.local.md`.
 
-8. **Planning docs.** Run [doc-steward](../doc-steward/SKILL.md)'s Bootstrap. Give it what step 4 set aside, to place in the docs its map names, checking each fact against the code. It writes only the docs the repo lacks and never replaces one that exists.
+8. **Docs.** Run [doc-steward](../doc-steward/SKILL.md)'s Bootstrap. It asks whether the repo wants planning docs when it has none. Give it what step 4 set aside, to place in the docs its map names, checking each fact against the code. With planning docs off, set-aside plans, open work, and decisions have no home: cut them, and list each in the report in one line for the owner to move to wherever they track work. It writes only the docs the repo lacks and never replaces one that exists.
 
 9. **Fix the paths this run broke.** Search the whole repo, code included, for the path of every file this run deleted or moved: the agent files, the skill folders, and the old rule files. Point each mention, in a comment, string, doc, or skill, at the file that now holds the fact, and to its section when the mention names one. Open that section and confirm it holds what the mention promises; if no section does, point at the file and list the mention in the report. Change only the path. When the fact was cut, leave the mention and list it in the report.
 
 10. **Trim.** Reread every file this run wrote, each `AGENTS.md` beside its folder's `README.md` and the root one beside each area's, and cut any fact that appears twice or the code does not back.
 
-Report in a few lines: the tools set up; the rule files written and removed; each agent file folded, and where its facts went; any `CLAUDE.local.md` left; each skill moved; what was cut, in a phrase each; each spike write-up; the paths fixed, and those left for the owner; the docs doc-steward wrote, and where the set-aside text went; and the drafted headings for the owner to check, `Proof traps` and `Owner-rank` first, since a miss there lets a skill delete live code or a test that matters. List any `TODO` left.
+Report in a few lines: the tools set up; the rule files written and removed; each agent file folded, and where its facts went; any `CLAUDE.local.md` left; each skill moved; what was cut, in a phrase each; each spike write-up; the paths fixed, and those left for the owner; whether planning docs are on, the docs doc-steward wrote, and where the set-aside text went; and the drafted headings for the owner to check, `Proof traps` and `Owner-rank` first, since a miss there lets a skill delete live code or a test that matters. List any `TODO` left.
 
 End by offering what comes next, once the owner has checked the drafted headings: [bootstrap-verify](../bootstrap-verify/SKILL.md) when `.agents/skills/` holds no `verify-*` skill, and [bootstrap-ui](../bootstrap-ui/SKILL.md) when an area with screens has no `ui` or `ui-*` skill. Ask once which to run, and run nothing until the owner answers. When neither applies, skip the offer.

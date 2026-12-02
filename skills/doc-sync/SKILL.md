@@ -13,7 +13,7 @@ Keep this repo's docs true to its code. **This workflow auto-fixes:** apply the 
 
 Be surgical. Change only what is drifted, missing, contradictory, or bloated. Never rewrite accurate prose or expand a section — the bias is toward fewer, tighter docs.
 
-**The docs.** In scope: every doc the doc map names (`doc-map.md` in `.agents/`, from [doc-steward](../doc-steward/SKILL.md)), every `AGENTS.md`, `README.md`, and `.agents/skills/`. The planning docs the map names (decision, goals, backlog, shipped, dropped-design) and spike write-ups are report-only unless the user widens scope; doc-steward owns them. If the map is missing, say to run doc-steward's Bootstrap first.
+**The docs.** In scope: every doc the doc map names (`doc-map.md` in `.agents/`, from [doc-steward](../doc-steward/SKILL.md)), every `AGENTS.md`, `README.md`, and `.agents/skills/`. The planning docs the map names (decision, backlog, shipped, dropped-design) and spike write-ups are report-only unless the user widens scope; doc-steward owns them. If the map is missing, say to run doc-steward's Bootstrap first.
 
 **The code.** `Code roots` in `AGENTS.md` lists the path prefixes that count as code. If it is missing, ask before check 5; do not treat every changed file as code.
 
@@ -38,7 +38,7 @@ python3 "<skill>/scripts/dead-paths.py" --root "<repo>" --doc-folder "<doc in sc
 
 It reads `Code roots` itself; its docstring has the details. Each line it prints before `Unknown names` is a doc naming a path the tree no longer has — a check 1, 3, or 4 fix. Each line under `Unknown names` is a capitalized name no code root defines; many are UI text, SDK types, or plist keys, so fix one only after the code shows it is gone. It sees paths and names only; the claims below stay yours.
 
-**1 — Drift (every doc in scope but the report-only ones).** Verify every concrete claim — paths, layout, commands, names, and links. Fix each false claim in place, keeping the phrasing around it. Never expand goal prose into `AGENTS.md`.
+**1 — Drift (every doc in scope but the report-only ones).** Verify every concrete claim — paths, layout, commands, names, and links. Fix each false claim in place, keeping the phrasing around it. Never expand planning prose into `AGENTS.md`.
 
 **2 — Coverage (the `AGENTS.md` files and `README.md`).** Anything `CHANGED` introduces that a contributor needs — a new folder, script, target, fixture, build step — gets a minimal entry in its natural section. No new top-level section unless it has no home; no planning-doc depth. Place each entry by the base rule's README split; what only one area uses goes in that area's `AGENTS.md`, the rest in the root one.
 
@@ -46,7 +46,7 @@ It reads `Code roots` itself; its docstring has the details. Each line it prints
 
 **4 — Architecture (when due).** Factual claims only, in the architecture doc: module layout, named types and services, pipeline steps, storage paths, commands, test targets, and every mermaid node and edge, against the code and the section's prose. Fix each false fact, node, or edge in place. Never touch design intent or rationale. What counts as missing, and how a diagram may change, is doc-steward rule 9.
 
-**5 — Planning conflicts, report only.** List where `CHANGED_CODE` and a planning doc disagree: a rule the code breaks, a shipped row whose code is gone, a guardrail the code no longer meets. Never change code to match — the owner decides which side is wrong.
+**5 — Planning conflicts, report only.** Skip when the map names no planning doc. List where `CHANGED_CODE` and a planning doc disagree: a rule the code breaks, a shipped row whose code is gone, a guardrail the code no longer meets. Never change code to match — the owner decides which side is wrong.
 
 **Trimming, in every doc touched.** Cut sentences that restate a neighbour, a fact a `README.md` and an `AGENTS.md` both hold, duplicate examples, and filler. Never strip gotchas, constraints, exact commands, or paths; when unsure, leave it. In the root `AGENTS.md`, move a fact only one area needs to that area's `AGENTS.md`.
 
