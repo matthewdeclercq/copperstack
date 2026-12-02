@@ -2,7 +2,7 @@
 name: bootstrap-repo
 description: >-
   Writes the shared copperstack base rule, and the response style when asked, into a repo for
-  Claude Code, Grok Build, or both, folds every agent instruction file into a lean
+  Claude Code, Grok Build, Cursor, or any mix, folds every agent instruction file into a lean
   root AGENTS.md and one per area, moves every skill into .agents/skills/, drafts the AGENTS.md
   headings copperstack skills read from the code, sets up the planning docs
   through doc-steward, and links it all for each tool.
@@ -14,9 +14,9 @@ disable-model-invocation: true
 
 Run in the target repo. Do not edit product code, except the path fixes in step 9. Touch only the rule files, the agent instruction files, the READMEs and spike write-ups step 4 touches, the skill folders, and the docs doc-steward writes in step 8. Leave everything uncommitted so the owner reviews one diff.
 
-1. **Tools.** Read `Agent tools` in `AGENTS.md`. When it is missing or `TODO`, ask once: Claude Code, Grok Build, or both. Each later step sets up only the tools chosen, and removes what an earlier run set up for a tool no longer chosen.
+1. **Tools.** Read `Agent tools` in `AGENTS.md`. When it is missing or `TODO`, ask once which of Claude Code, Grok Build, and Cursor to set up. Each later step sets up only the tools chosen, and removes what an earlier run set up for a tool no longer chosen.
 
-2. **Rules.** Copy `base.md`, and `style.md` when chosen, from beside this skill into `.agents/rules/` unchanged, overwriting them on every run. Then, for each file there, create a relative symlink pointing at `../../.agents/rules/<file>`: `.claude/rules/<file>` for Claude Code, and `.grok/rules/<file>` for Grok Build. `style.md` is optional: when the repo has no `style` rule yet, ask once whether to install it, and say that every agent working in the repo, a teammate's included, will follow it.
+2. **Rules.** Copy `base.md`, and `style.md` when chosen, from beside this skill into `.agents/rules/` unchanged, overwriting them on every run. Then, for each file there, create a relative symlink pointing at `../../.agents/rules/<file>`: `.claude/rules/<file>` for Claude Code, and `.grok/rules/<file>` for Grok Build. For Cursor, copy each file to `.cursor/rules/` with a `.mdc` extension instead of linking it, since Cursor reads only `.mdc` rules. `style.md` is optional: when the repo has no `style` rule yet, ask once whether to install it, and say that every agent working in the repo, a teammate's included, will follow it.
 
 3. **Find the agent files.** List every `AGENTS.md` and `CLAUDE.md` in the repo, at the root and in any folder, skipping gitignored and vendored paths. Also list every `README.md` below the root but those `base.md` leaves alone. Read them all. If the root `AGENTS.md` is a directory, or a symlink to something outside the repo, leave it, say so, and skip steps 4 and 7. If the root `CLAUDE.md` is a real file, ask once whether to fold it into `AGENTS.md` or start fresh; fold every other file without asking.
 
@@ -31,7 +31,7 @@ Run in the target repo. Do not edit product code, except the path fixes in step 
 
    Then delete every nested `CLAUDE.md`, and every nested `AGENTS.md` not at the top of an area. Write the root `AGENTS.md` in this order: the repo name as the title, the line ``Repo-specific skills live in `.agents/skills/`.``, `Agent tools` with one list item per tool chosen in step 1, the kept facts under short headings, then the headings in step 6. Keep a heading the old files already had when it is right.
 
-5. **Skills.** Every repo skill lives in `.agents/skills/<name>/`. Move each skill folder (one holding a `SKILL.md`) found in a `.claude/skills/`, `.grok/skills/`, or `.cursor/skills/` at any depth into `.agents/skills/`, skipping symlinks that already point there. When two skills share a name, ask which to keep or how to rename. Then, for each folder in `.agents/skills/`, create a relative symlink for each tool chosen: `.claude/skills/<name>` for Claude Code, `.grok/skills/<name>` for Grok Build, each pointing at `../../.agents/skills/<name>`. Link each skill on its own, never the whole skills folder. Remove skill folders left empty.
+5. **Skills.** Every repo skill lives in `.agents/skills/<name>/`. Move each skill folder (one holding a `SKILL.md`) found in a `.claude/skills/`, `.grok/skills/`, or `.cursor/skills/` at any depth into `.agents/skills/`, skipping symlinks that already point there. When two skills share a name, ask which to keep or how to rename. Then, for each folder in `.agents/skills/`, create a relative symlink for each tool chosen: `.claude/skills/<name>` for Claude Code, `.grok/skills/<name>` for Grok Build, `.cursor/skills/<name>` for Cursor, each pointing at `../../.agents/skills/<name>`. Link each skill on its own, never the whole skills folder. Remove skill folders left empty.
 
 6. **Draft the skill headings from the code.** Read the manifests, CI workflows, run scripts, Dockerfiles, framework config, and tests. Write what the code shows; never guess. Write `TODO: ` and why only when the repo holds no evidence, such as no tests at all.
 
