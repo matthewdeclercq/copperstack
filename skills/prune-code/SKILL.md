@@ -2,8 +2,7 @@
 name: prune-code
 description: >-
   Proves and removes dead, obsolete, or duplicate code while preserving runtime
-  contracts. Use for deletion-focused cleanup — not in-place readability refactors or
-  comments.
+  contracts. Use for deletion-focused cleanup — not in-place readability refactors.
 disable-model-invocation: true
 ---
 
