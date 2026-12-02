@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 # Prune Code
 
-Remove dead code, obsolete contracts, and true duplicates without changing live behavior. Prove before deleting, from reachability and contracts, not tool reports. No style refactors. Leave comments alone, commented-out code included.
+Remove dead code, obsolete contracts, and true duplicates without changing live behavior. Prove before deleting, from reachability and contracts, not tool reports. No style refactors.
 
 `AGENTS.md` headings, and `Proof traps` in the `AGENTS.md` of each area in scope too. An area without its own `Proof traps` inherits the root list; ask only when that list is missing or misses a contract type the area has:
 
