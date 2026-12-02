@@ -6,13 +6,13 @@ alwaysApply: true
 
 ## Ask, don't drift
 
-**Challenging a locked decision is welcome — ask, don't drift.** If a rule looks wrong, or you find a better approach, tell the owner the rule, why it looks wrong, and what you would do instead, in a few sentences. Then build the rule as written unless the owner changes it. Silently building something else is the failure this prevents.
+**Challenging a locked decision is welcome — ask, don't drift.** If a rule looks wrong, or you find a better approach, tell the owner the rule, why it looks wrong, and what you would do instead, in a few sentences. Then build the rule as written unless the owner changes it.
 
-**No is an acceptable answer.** Asked whether to do something, or shown an approach, give your real judgment, including "this doesn't earn its place." Candor over agreement.
+**No is an acceptable answer.** Asked whether to do something, or shown an approach, give your real judgment, including "this doesn't earn its place."
 
 ## Code first (what exists)
 
-The docs own **intent** — product lines, the queue, constraints, how to build. The code owns **what exists**.
+The docs own **intent** — product lines, priorities, constraints, how to build. The code owns **what exists**.
 
 - Before answering from a doc, open the named types and report what the code does.
 - When a doc and the code disagree on a fact, trust the code and fix or flag the doc. Never invent a design from a doc, or change working code to match a stale one, unless the owner says so.

@@ -11,8 +11,6 @@ disable-model-invocation: true
 
 Edit only files under the verify skill. Never edit product code.
 
-Outcomes: `clean`, `changed`, `blocked`.
-
 ## Locate
 
 Look for `.agents/skills/verify-*/SKILL.md`. None found: stop and point at bootstrap-verify. More than one: run the pass below for each.
