@@ -11,7 +11,7 @@ description: >-
 
 Keep this repo's docs true to its code. **This workflow auto-fixes:** apply the edits, then report what changed. It never commits.
 
-Be surgical. Change only what is drifted, missing, contradictory, or bloated. Never rewrite accurate prose or expand a section — the bias is toward fewer, tighter docs.
+Change only what is drifted, missing, contradictory, or bloated. Never rewrite accurate prose or expand a section.
 
 **The docs.** In scope: every doc the doc map names (`doc-map.md` in `.agents/`, from [doc-steward](../doc-steward/SKILL.md)), every `AGENTS.md`, `README.md`, and `.agents/skills/`. The planning docs the map names (decision, backlog, shipped, dropped-design) and spike write-ups are report-only unless the user widens scope; doc-steward owns them. If the map is missing, say to run doc-steward's Bootstrap first.
 

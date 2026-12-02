@@ -34,7 +34,7 @@ Where a line below names a file, a pattern, or a command, take it from this repo
 - **Vertical rhythm.** Vertical space comes from the spacing scale, and line heights fit its grid, so text and blocks line up.
 - **Platform first.** On native apps, built-in components and system text sizes win over these scales.
 - **Explainer text.** Avoid text that explains the UI; reach for clearer labels, layout, or defaults first.
-- **Casing.** A table by element type. Examples illustrate the rule.
+- **Casing.** A table by element type.
 - **Navigation and forms.** The patterns this repo's code actually uses.
 - **Anti-patterns.** A short list of what this repo's code already refuses.
 - **Apply.** Code you add or change follows these standards. Fix breaks in the lines you touch, and list others you see.

@@ -2,14 +2,13 @@
 name: prune-code
 description: >-
   Proves and removes dead, obsolete, or duplicate code while preserving runtime
-  contracts. Use for deletion-focused cleanup or goal-loop cruft reduction — not
-  in-place readability refactors.
+  contracts. Use for deletion-focused cleanup — not in-place readability refactors.
 disable-model-invocation: true
 ---
 
 # Prune Code
 
-Remove dead code, obsolete contracts, true duplicates, and dead comments without changing live behavior. Prove before deleting, from reachability and contracts, not tool reports. No style refactors.
+Remove dead code, obsolete contracts, and true duplicates without changing live behavior. Prove before deleting, from reachability and contracts, not tool reports. No style refactors.
 
 `AGENTS.md` headings, and `Proof traps` in the `AGENTS.md` of each area in scope too. An area without its own `Proof traps` inherits the root list; ask only when that list is missing or misses a contract type the area has:
 
@@ -38,16 +37,9 @@ Defer layer moves, new dependencies, persistence changes, and product-scope chan
 
 Statuses: `candidate`, `safe-to-remove`, `changed`, `validated`, `deferred`, `rejected`. A cleanup that spans more than one session keeps deferred refactors and next steps in the ledger too.
 
-## Comments
-
-In scope, cut every comment the base rule's Comments section forbids. Cutting a comment changes no behavior, so it skips the proof step. Do not reshape code here; log it as `deferred` instead:
-
-- A comment that explains a surprise in our own code: keep it, and log the rename, extract, or type that would make it obvious.
-- A lint suppression whose rule guards correctness: log the code fix the rule wants.
-
 ## Fan out
 
-Fan out when the scope covers two or more `File layout` areas, one area is too big to prove alone, the change adds or removes fixture files (one slice proves each remaining file still has a reader), or it is a broad cruft pass. Launch read-only explorers together, one per `File layout` area. Each returns a candidate table. Paste the surface, the loop, and the proof traps into each explorer's prompt.
+Fan out when the scope covers two or more `File layout` areas, one area is too big to prove alone, the change adds or removes fixture files (one slice proves each remaining file still has a reader). Launch read-only explorers together, one per `File layout` area. Each returns a candidate table. Paste the surface, the loop, and the proof traps into each explorer's prompt.
 
 ## Report
 

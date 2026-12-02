@@ -19,21 +19,19 @@ The planning docs (backlog, shipped, decision, dropped-design) are optional. The
 
 ## Bootstrap
 
-Run when the user asks, when the map is missing, or when planning docs are on and it has no backlog or shipped row, or when the repo still has a goals doc. Keep a row that is already right unless the user asks for a change. Do not edit product code. Do not copy a map from another repo.
+Run when the user asks, when the map is missing, or when planning docs are on and it has no backlog or shipped row. Keep a row that is already right unless the user asks for a change. Do not edit product code. Do not copy a map from another repo.
 
 The map is a doc, not a skill: never put it in a skills folder.
 
 **Learn.** Read `AGENTS.md`, the README, the docs they link, and any docs directory. Ask only which doc is the one home for a kind of fact you cannot place. Do not invent the doc list.
 
-**Choose.** Keep the map's `Planning docs:` line when it has one, unless the user asks to change it. Otherwise planning docs are on when the repo already has a backlog, shipped, decision, or goals doc. When it has none, ask once whether to add them, and recommend off for a library, a small tool, or a repo whose work is tracked elsewhere. Write the answer under the table as `Planning docs: on` or `Planning docs: off`.
+**Choose.** Keep the map's `Planning docs:` line when it has one, unless the user asks to change it. Otherwise planning docs are on when the repo already has a backlog, shipped, or decision doc. When it has none, ask once whether to add them, and recommend off for a library, a small tool, or a repo whose work is tracked elsewhere. Write the answer under the table as `Planning docs: on` or `Planning docs: off`.
 
 **Write.** One table: each row is one kind of fact and the path of the doc that owns it. No fact in two rows. Name the spikes folder, one write-up per spike (default `docs/spikes/`, created with the first spike). With planning docs on, also name the backlog and shipped docs. When one of these docs is missing, copy its template from beside this skill (`templates/backlog.md`, `templates/shipped.md`) beside the other planning docs, or into a docs directory when there are none. When the repo has no architecture doc, write one from `templates/architecture.md`: fill its `<...>` links from the map, dropping each link the map has no doc for, then draft from the code what the code shows, following rule 9: the system context, the modules diagram and layer table, one section and diagram per subsystem, persistence, and cross-cutting. Leave Principles and Technical decisions as `TODO`: those are the owner's calls (rule 10). In the report, propose 3–5 candidates for each from what the code shows, such as a pattern every module follows or a library or store the code settled on, each with its evidence, for the owner to approve. Write one into the doc only once the owner does. Never replace a doc that exists. Add a row for each of these the repo has: with planning docs on, the decision doc and the dropped-design doc; always, the architecture doc, a docs index, `AGENTS.md` (build and test, environment, hard constraints; an area's own facts in that area's `AGENTS.md`), each folder's `README.md` (runbooks a person runs), and the UI conventions skills, one per area with screens (reusable screen patterns, never screen inventories).
 
 Under the table, with planning docs on: the feature ID scheme, a prefix and the next free number (default `F`, from 1).
 
 **Gather**, with planning docs on. Open work listed outside the backlog, such as a README's known gaps, open items, or not-included list, moves into the backlog as `P3` rows with new IDs (rule 3). List them in the report so the owner can set priorities. Leave a one-line link where the list was. An item that says the product never does something is a decision, not open work: leave it and name it in the report.
-
-**Fold goals.** Copperstack no longer keeps a goals doc. When the repo has one, move into each open goal's backlog rows any acceptance fact its command block holds that the rows lack. Rename the backlog's `Status` column to `Priority`: rows a goal queued (`Open`) become `P1`, `Later` rows `P2`. Delete the goals doc, its map row, and any goal command block limit line, and point every link to it at the backlog. Name in the report what moved, so the owner can adjust priorities.
 
 **Prove.** Every home path exists. No skills folder holds the map. Every type and path a drafted architecture doc names exists in the code. No doc restates a fact another doc owns.
 
@@ -74,7 +72,6 @@ Under the table, with planning docs on: the feature ID scheme, a prefix and the 
   2. In the decision doc, move any note that would bring back a dead approach to the dropped-design doc as one entry, and strip build bookkeeping from every row the feature touched (rule 7).
   3. Search for its ID: no doc may still list it as unbuilt.
 - **Audit:**
-  - No goals doc: if the repo has one, run Bootstrap's Fold goals.
   - Every backlog row has a priority of `P1`, `P2`, or `P3`. Report, without changing it, a `P1` of more than about five rows.
   - No priority lists or definition-of-done copies outside the backlog.
   - One home per fact: where a doc restates a fact the map gives to another doc, replace it with a pointer. If the map names no owner for a fact, ask.

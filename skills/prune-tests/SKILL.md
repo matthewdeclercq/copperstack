@@ -28,7 +28,7 @@ Name the failure the next refactor would see without the test. If you cannot, ke
 
 - **Keep:** a named domain or adapter rule; a regression that failed first and stayed; an integration proof that cannot be a unit test, or a policy guard whose failure is catastrophic, when `Testing defaults` names it.
 - **Merge:** same setup with one assertion different (parameterize, or one matrix); the same rule asserted in two places, when the outer layer only forwards the call (keep it in the type's suite). An outer layer that adds wiring keeps its own test.
-- **Delete:** anything `What to test` forbids; a test whose only job is "this API is gone"; an enum matrix that encodes no rule. Drop goal-named comments, but keep the assertion if the rule is live.
+- **Delete:** anything `What to test` forbids; a test whose only job is "this API is gone"; an enum matrix that encodes no rule. Drop comments that tie a test to the work that added it (a ticket, goal, or feature ID), but keep the assertion if the rule is live.
 - **Move:** only when the type already moved and `Testing defaults` says the test does not belong where it is.
 - **Owner-rank, never delete:** looks unused but might be the only lock on an invariant `Testing defaults` names as owner-rank. If it names none, ask.
 
