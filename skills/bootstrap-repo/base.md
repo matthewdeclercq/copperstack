@@ -1,3 +1,7 @@
+---
+alwaysApply: true
+---
+
 # Base rules
 
 ## Ask, don't drift

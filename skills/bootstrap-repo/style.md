@@ -1,3 +1,7 @@
+---
+alwaysApply: true
+---
+
 # Response Style
 
 Talk to me like I am smart but not technical. Sixth-grade reading level. Short sentences. Plain words.
