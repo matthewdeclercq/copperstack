@@ -31,7 +31,7 @@ The map is a doc, not a skill: never put it in a skills folder.
 
 Under the table, with planning docs on: the feature ID scheme, a prefix and the next free number (default `F`, from 1).
 
-**Gather**, with planning docs on. Open work listed outside the backlog, such as a README's known gaps, open items, or not-included list, moves into the backlog as `P3` rows with new IDs (rule 3). List them in the report so the owner can set priorities. Leave a one-line link where the list was. An item that says the product never does something is a decision, not open work: leave it and name it in the report.
+**Gather**, with planning docs on. Open work listed outside the backlog, such as a README's known gaps, open items, or not-included list, moves into the backlog as `later` rows with new IDs (rule 3). List them in the report so the owner can set priorities. Leave a one-line link where the list was. An item that says the product never does something is a decision, not open work: leave it and name it in the report.
 
 **Prove.** Every home path exists. No skills folder holds the map. Every type and path a drafted architecture doc names exists in the code. No doc restates a fact another doc owns.
 
@@ -40,7 +40,7 @@ Under the table, with planning docs on: the feature ID scheme, a prefix and the 
 1. **One home per fact.** Elsewhere, in any doc, skill, `AGENTS.md`, or code comment, leave the fact out unless a reader there needs it to act; then link, never copy. A copy "so it is not missed" drifts. A spike write-up is evidence: its verdict is not a copy of the row it settled.
 2. **Precedence:** the decision doc, then the backlog and shipped docs, then the architecture doc. Fix the losing doc; never leave a contradiction. `AGENTS.md` and the UI skills sit outside this chain.
 3. **Stable feature IDs.** Never renumbered or reused. Issuing one takes the next number in the map and advances it. Each ID lives in exactly one of the backlog or shipped doc, and other docs refer to features by ID. A feature the owner drops is deleted with every reference to its ID; git history keeps it.
-4. **Backlog is inventory, not a license.** Being there means not built yet. Each row has a priority: `P1` build next, `P2` soon, `P3` someday. Only the owner sets or changes one; an agent adding a row proposes one and asks. Keep `P1` to about five rows. Build only the rows the owner picks: priority guides what to suggest, never permission to start.
+4. **Backlog is inventory, not a license.** Being there means not built yet. Each row has a priority: `next`, `soon`, `later`, or `blocked`. Only the owner sets or changes one; an agent adding a row proposes one and asks. Build only the rows the owner picks: priority guides what to suggest, never permission to start.
 5. **Shipped is a list.** ID, name, one or two lines on what it does, and any guardrail no other doc holds. Being there is the status. Detail belongs to the code and its tests.
 6. **Acceptance is done.** A backlog row's acceptance criteria are its definition of done, and live only there. The plan made with the owner before a build is scratch: it never goes in a doc.
 7. **What the decision doc admits.** A row binds what the product does or never does, names what was refused, and rests on evidence, safety, law, or a failed design. When in doubt, do not lock. Title sections by product rule, not feature. Never in the decision doc:
@@ -72,7 +72,7 @@ Under the table, with planning docs on: the feature ID scheme, a prefix and the 
   2. In the decision doc, move any note that would bring back a dead approach to the dropped-design doc as one entry, and strip build bookkeeping from every row the feature touched (rule 7).
   3. Search for its ID: no doc may still list it as unbuilt.
 - **Audit:**
-  - Every backlog row has a priority of `P1`, `P2`, or `P3`. Report, without changing it, a `P1` of more than about five rows.
+  - Every backlog row has a priority of `next`, `soon`, `later`, or `blocked`.
   - No priority lists or definition-of-done copies outside the backlog.
   - One home per fact: where a doc restates a fact the map gives to another doc, replace it with a pointer. If the map names no owner for a fact, ask.
   - In the decision doc, search for `shipped`, `Done`, `Out of this`, and `Superseded`. Each hit is bookkeeping to strip unless it is a product rule. Every row names a refused path. Directions to the UI still match the app.
