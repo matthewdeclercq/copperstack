@@ -9,7 +9,7 @@ description: >-
 
 # Doc Sync
 
-On the strongest model, start one cheaper subagent with only the branch and relay its report. On the cheaper model, do the work here.
+If you were started to run this skill, do the work here. Otherwise start one subagent on a cheaper model, give it only the branch, and relay its report. If you can't start one, do the work here.
 
 Keep this repo's docs true to its code. **This workflow auto-fixes:** apply the edits, then report what changed. It never commits.
 

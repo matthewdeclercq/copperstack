@@ -44,7 +44,7 @@ The docs own **intent** — product lines, priorities, constraints, how to build
 
 Follow a skill whenever its task comes up. An `AGENTS.md` heading a skill reads counts as missing when its body starts with `TODO`.
 
-Run a skill on one model; fan out only when the skill says to. A skill that says it runs on a cheaper model is started there and may edit as that skill allows. A skill that fans out read-only explorers runs them on a cheaper model, and keeps the orchestrator on the strongest. Explorers return findings only; the orchestrator checks each finding against the code before acting on it, and alone edits, validates, and keeps any ledger. Split only on areas the skill or an `AGENTS.md` heading names; if none does, ask. A ledger goes in the response, or in a scratch file the task names and deletes on ship. Never commit it.
+Run a skill on one model; fan out only when the skill says to. A skill may say to run on a cheaper model; that model may edit as the skill allows. A skill that fans out read-only explorers runs them on a cheaper model, and keeps the orchestrator on the strongest. Explorers return findings only; the orchestrator checks each finding against the code before acting on it, and alone edits, validates, and keeps any ledger. Split only on areas the skill or an `AGENTS.md` heading names; if none does, ask. A ledger goes in the response, or in a scratch file the task names and deletes on ship. Never commit it.
 
 ## Agent files
 
