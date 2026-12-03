@@ -8,6 +8,8 @@ description: >-
 
 # Commit Group
 
+On the strongest model, start one cheaper subagent with only the branch and relay its report. On the cheaper model, do the work here.
+
 Turn a messy working tree into logical commits, then commit them all in order without waiting for approval. If the user says `plan only`, stop after the plan.
 
 Two optional `AGENTS.md` headings:
@@ -35,6 +37,6 @@ Show the plan (titles and draft messages), then for each batch in order:
 2. Check `git diff --cached --stat` matches the batch.
 3. Commit, with the message in a heredoc.
 
-A hook fails: fix it or report it, then make a new commit. Never `--no-verify`, never amend unless the user asks, and do not push unless asked.
+A hook fails: the cheaper model stops and reports it. The strongest model fixes it or reports it, then makes a new commit. Never `--no-verify`, never amend unless the user asks, and do not push unless asked.
 
 End with `git status --short` and the commits made, one line each.

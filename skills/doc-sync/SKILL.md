@@ -9,6 +9,8 @@ description: >-
 
 # Doc Sync
 
+On the strongest model, start one cheaper subagent with only the branch and relay its report. On the cheaper model, do the work here.
+
 Keep this repo's docs true to its code. **This workflow auto-fixes:** apply the edits, then report what changed. It never commits.
 
 Change only what is drifted, missing, contradictory, or bloated. Never rewrite accurate prose or expand a section.
