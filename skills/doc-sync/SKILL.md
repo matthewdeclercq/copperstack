@@ -9,6 +9,8 @@ description: >-
 
 # Doc Sync
 
+If you were started to run this skill, do the work here. Otherwise start one subagent on a cheaper model, give it only the branch, and relay its report. If you can't start one, do the work here.
+
 Keep this repo's docs true to its code. **This workflow auto-fixes:** apply the edits, then report what changed. It never commits.
 
 Change only what is drifted, missing, contradictory, or bloated. Never rewrite accurate prose or expand a section.
