@@ -6,8 +6,9 @@ named Widget and no extension is appended. `Networking` is a folder under the
 code root, so it counts as defined; a hidden folder does not. `MissingType`
 has no declaration.
 `GoneDir/Weather` stays unreported even though that path does not exist.
-`--code-root` overrides the AGENTS.md `Code roots` list. With neither, bare
-type names are not checked.
+`--code-root` overrides the AGENTS.md `Code roots` list. A code root may be a
+single file: `Composer` is declared in a root-level file root. With neither,
+bare type names are not checked.
 
 The second repo checks false alarms: unknown names are listed but do not fail
 the run; var/const/extension count as declarations; a tail of a real path is
@@ -79,6 +80,16 @@ def main():
 
         agents = (root / "AGENTS.md").read_text(encoding="utf-8")
         (root / "AGENTS.md").write_text(agents.replace("## Code roots\n\n- src\n\n", ""))
+        (root / "compose.py").write_text("class Composer:\n    pass\n", encoding="utf-8")
+        (root / "docs" / "files.md").write_text("File root `Composer`.\n", encoding="utf-8")
+        code_file, out_file, err_file = run(root, "--doc-folder", "docs", "--code-root", "src", "--code-root", "compose.py")
+        assert code_file == 1, (code_file, out_file, err_file)
+        assert "Composer" not in out_file, out_file
+        assert "Widget" not in out_file.split(), out_file
+        code_miss, _, err_miss = run(root, "--doc-folder", "docs", "--code-root", "nope.py")
+        assert code_miss == 2 and "does not exist" in err_miss, (code_miss, err_miss)
+        (root / "docs" / "files.md").unlink()
+
         code_none, out_none, err_none = run(root, "--doc-folder", "docs")
         assert code_none == 1, (code_none, out_none, err_none)
         assert "MissingType" not in out_none, out_none

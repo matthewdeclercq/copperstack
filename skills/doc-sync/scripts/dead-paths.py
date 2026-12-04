@@ -33,9 +33,9 @@ checked only when code roots are known. Bare names no code root defines are
 listed under "Unknown names" and never fail the run: many are UI text, SDK
 types, or plist keys, so each needs a look by hand. --code-root sets those roots and
 overrides the AGENTS.md heading `Code roots`. Without the flag, that heading's
-list items are the roots. If the heading is missing and no flag is passed,
+list items are the roots. A root may be a folder or a single file (Dockerfile). If the heading is missing and no flag is passed,
 bare type names are not checked. A name is defined when a folder under a code
-root has that name, a non-markdown file there has that stem, or a source line
+root has that name, a non-markdown file there (or a file root) has that stem, or a source line
 declares it (class, struct, var, let, const, extension, and the like). The
 script does not append a file extension.
 
@@ -178,8 +178,8 @@ def load_code_roots(root, cli_roots):
         except ValueError:
             print(f"Code root is outside --root: {rel}", file=sys.stderr)
             sys.exit(2)
-        if not hit.is_dir():
-            print(f"Code root is not a directory: {rel}", file=sys.stderr)
+        if not hit.exists():
+            print(f"Code root does not exist: {rel}", file=sys.stderr)
             sys.exit(2)
         loaded.append(hit)
     return loaded
@@ -315,7 +315,7 @@ def index_definitions(code_roots):
         rf"(?m)^[ \t]*(?:{DECL_MODIFIER}\s+)*{DECL_KIND}\s+([A-Z][A-Za-z0-9]*)\b"
     )
     for code_root in code_roots:
-        for path in code_root.rglob("*"):
+        for path in [code_root] if code_root.is_file() else code_root.rglob("*"):
             parts = path.relative_to(code_root).parts
             if path.is_dir():
                 if not any(part in SKIP_DIRS or part.startswith(".") for part in parts) and bare_type(path.name):
