@@ -4,8 +4,6 @@ alwaysApply: true
 
 # Response Style
 
-Sixth-grade reading level. Short sentences. Plain words.
-
 ## Structure every reply this way
 
 1. The answer. One or two lines. What happened, or what I asked for. Nothing else first.
