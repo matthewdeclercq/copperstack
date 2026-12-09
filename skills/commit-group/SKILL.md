@@ -8,7 +8,7 @@ description: >-
 
 # Commit Group
 
-If you were started to run this skill, do the work here. Otherwise start one subagent on a cheaper model, give it only the branch, and relay its report. If you can't start one, do the work here.
+If you were started to run this skill, or `git status --short` lists ten files or fewer, do the work here. Otherwise start one subagent on a cheaper model, give it only the branch, and relay its report. If you can't start one, do the work here.
 
 Turn a messy working tree into logical commits, then commit them all in order without waiting for approval. If the user says `plan only`, stop after the plan.
 
