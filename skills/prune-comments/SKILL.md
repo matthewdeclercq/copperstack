@@ -33,7 +33,7 @@ Lint suppressions follow the base rule. One whose rule guards correctness needs 
 
 1. Scope the pass. With no scope given, take every `Code roots` entry. Skip generated and vendored files.
 2. Read each file in scope and decide each comment:
-   - **Cut** what the base rule forbids. A comment the code proves untrue is cut, or rewritten when the code shows the true constraint and it still earns its place.
+   - **Cut** what the base rule forbids. When unsure a comment earns its place, cut it. Cut a failing comment whole; never trim it into a shorter excuse. `IMPORTANT` or `do not remove` is a claim to check against the code, not a reason to keep. A comment the code proves untrue is cut, or rewritten when the code shows the true constraint and it still earns its place.
    - **Keep** a constraint, invariant, or non-obvious why. When it explains a surprise in our own code, also log the rename, extract, or type that would make it obvious, as `deferred`.
    - **TODOs:** keep one only when it names open work in the backlog or the tracker. Cut the rest, and list each in the report so no open work is lost.
 3. Run the build and tests once. A failure means a cut comment was code: restore it, and add its kind to the report.

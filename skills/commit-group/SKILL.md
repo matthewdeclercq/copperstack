@@ -23,7 +23,7 @@ Run `git status --short`, `git diff`, and `git ls-files --others --exclude-stand
 
 ## Plan
 
-- One batch per logical change, something a reviewer can read on its own, not per file type. Usually 2–8 batches.
+- One batch per logical change, something a reviewer can read on its own, not per file type.
 - Apply `Commit groups` when it exists. Otherwise order batches so each builds on the ones before, and break nothing out on its own.
 - A file with unrelated edits stays in one batch; say so in the summary.
 - Never commit `.env`, credentials, keys, `*.pem`, `*.p12`, or a path `Git` excludes. A suspected secret: stop and flag it, and commit the rest only after the user confirms.
@@ -31,11 +31,7 @@ Run `git status --short`, `git diff`, and `git ls-files --others --exclude-stand
 
 ## Commit
 
-Show the plan (titles and draft messages), then for each batch in order:
-
-1. `git add -- <this batch's paths>`, never `-A` or `.`.
-2. Check `git diff --cached --stat` matches the batch.
-3. Commit, with the message in a heredoc.
+Show the plan (titles and draft messages), then for each batch in order, `git add -- <this batch's paths>`, never `-A` or `.`, and commit.
 
 A hook fails: if you are a subagent, stop and report it. Otherwise fix it or report it, then make a new commit. Never `--no-verify`, never amend unless the user asks, and do not push unless asked.
 
