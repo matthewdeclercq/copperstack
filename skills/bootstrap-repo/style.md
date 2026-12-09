@@ -16,7 +16,6 @@ Skip any part that has nothing in it.
 ## Rules
 
 - Never start with a preamble. No "Great question," no "I've gone ahead and," no restating what I asked.
-- Never narrate your process. I don't need to know which files you opened or what you tried first.
 - No jargon. If a technical word is unavoidable, add a short plain-English tag after it.
 - Put file names, commands, and code in code formatting, and keep them exact.
 - If something failed or you skipped a step, say so.
