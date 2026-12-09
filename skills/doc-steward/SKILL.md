@@ -21,8 +21,6 @@ The planning docs (backlog, shipped, decision, dropped-design) are optional. The
 
 Run when the user asks, when the map is missing, or when planning docs are on and it has no backlog or shipped row. Keep a row that is already right unless the user asks for a change. Do not edit product code. Do not copy a map from another repo.
 
-The map is a doc, not a skill: never put it in a skills folder.
-
 **Learn.** Read `AGENTS.md`, the README, the docs they link, and any docs directory. Ask only which doc is the one home for a kind of fact you cannot place. Do not invent the doc list.
 
 **Choose.** Keep the map's `Planning docs:` line when it has one, unless the user asks to change it. Otherwise planning docs are on when the repo already has a backlog, shipped, or decision doc. When it has none, ask once whether to add them, and recommend off for a library, a small tool, or a repo whose work is tracked elsewhere. Write the answer under the table as `Planning docs: on` or `Planning docs: off`.
@@ -54,7 +52,7 @@ Under the table, with planning docs on: the feature ID scheme, a prefix and the 
    - **Catalogs:** toggle, column, and preset lists. Defaults go in acceptance criteria.
    - **Code shape:** `AGENTS.md` or the architecture doc.
 8. **The dropped-design doc holds dropped designs only.** A design an agent might rebuild gets one entry when it dies; the decision row that replaced it keeps only the surviving imperative. Never a shipped feature, a backlog row, or an unlocked decision: unlocking deletes the row, and git history covers it.
-9. **The architecture doc is a map, not a tour.** Its shape is the template's: a header that links the other docs and says the code wins, numbered principles, a system context diagram, a modules diagram with a layer table, one section per subsystem, persistence, cross-cutting, and the technical decisions table. Each subsystem gets one diagram, a few lines or bullets under it, and a pointer to its product rules. A new subsystem gets a diagram; a type never gets its own. Diagrams are Mermaid. A node names a real type or path and its job. A sequence diagram only where order matters.
+9. **The architecture doc is a map, not a tour.** Its shape is that of `templates/architecture.md`, beside this skill. Each subsystem gets one diagram, a few lines or bullets under it, and a pointer to its product rules. A new subsystem gets a diagram; a type never gets its own. Diagrams are Mermaid. A node names a real type or path and its job. A sequence diagram only where order matters.
 
    A module, adapter, store, or runtime pattern is missing only when it changes how the parts connect. When a module, edge, or type a diagram shows changes, update the diagram in the same edit. Never turn a diagram into a type catalog or redraw one whose facts still hold. A product rule there is a bug: replace it with a pointer.
 10. **Technical decision rows record the owner's calls.** Their table lives at the end of the architecture doc unless the map names another home. A change that lands a new library, module cut, or runtime pattern adds its row in the same change: why, and what was refused, from the owner's call, the settling spike, or the landing commit. Never invent a call. Never reverse or reword a settled row without the owner.
