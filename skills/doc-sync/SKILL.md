@@ -9,7 +9,7 @@ description: >-
 
 # Doc Sync
 
-If you were started to run this skill, or the diff below touches ten files or fewer and `--full` is not set, do the work here. Otherwise start one subagent on a cheaper model, give it only the branch, and relay its report. If you can't start one, do the work here.
+Do the work here if you were started to run this skill, the diff below touches ten files or fewer, or the fan-out rule below applies, since the orchestrator stays on the strongest model. Otherwise start one subagent on a cheaper model, give it only the branch, and relay its report. If you can't start one, do the work here.
 
 Keep this repo's docs true to its code. **This workflow auto-fixes:** apply the edits, then report what changed. It never commits.
 
