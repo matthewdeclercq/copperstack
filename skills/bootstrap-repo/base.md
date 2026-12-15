@@ -29,6 +29,7 @@ The docs own **intent** — product lines, priorities, constraints, how to build
 - Keep code lean: no speculative parameters, protocols, or configuration; the simplest design that fully solves the goal wins.
 - Put code where it changes together: reuse before you copy, and keep one feature's logic in one place. A special case (an `if` for one value, a parameter for one caller, a sleep or retry) means the design is missing something. Change the design or ask; don't patch around it.
 - Remove before you add: delete dead weight first, then build on the simpler base.
+- A bad pattern you copied from existing code is fixed where you found it too: fix the example, search for its other copies, and fix those in reach of the task. List the rest for the owner. The next agent copies whatever stays.
 - When the owner corrects the same mistake twice, make it impossible: architecture first, then types or a lint whose error names the fix, then a test. Write a rule only for judgment calls.
 
 ## Verify and debug
