@@ -27,6 +27,7 @@ Run in the target repo. Do not edit product code, except the path fixes in step 
    - **Split each README** by `base.md`, and move its measurements to a spike write-up. Runbooks a person runs stay in the README.
    - **Move to a skill:** a step-by-step procedure for one area, such as a schema change. Put it in `.agents/skills/<name>/SKILL.md` with a description that says when it applies.
    - **Hand to doc-steward in step 8:** plans, goals, decisions, and write-ups of how the whole system fits together. Set them aside; they never stay in `AGENTS.md`.
+   - **List as a check candidate:** a kept rule a lint, a type, or a CI check could enforce, such as a banned import. It stays where it was sorted, and goes in the report.
    - **Cut:** anything `base.md` or `style.md` already says, generic advice any agent already follows, a fact the code shows is false, and a second copy of a fact.
 
    Then delete every nested `CLAUDE.md`, and every nested `AGENTS.md` not at the top of an area. Write the root `AGENTS.md` in this order: the repo name as the title, the line ``Repo-specific skills live in `.agents/skills/`.``, `Agent tools` with one list item per tool chosen in step 1, the kept facts under short headings, then the headings in step 6. Keep a heading the old files already had when it is right.
@@ -50,6 +51,6 @@ Run in the target repo. Do not edit product code, except the path fixes in step 
 
 10. **Trim.** Reread every file this run wrote, each `AGENTS.md` beside its folder's `README.md` and the root one beside each area's, and cut any fact that appears twice or the code does not back.
 
-Report in a few lines: the tools set up; the rule files written and removed; each agent file folded, and where its facts went; any `CLAUDE.local.md` left; each skill moved; what was cut, in a phrase each; each spike write-up; the paths fixed, and those left for the owner; whether planning docs are on, the docs doc-steward wrote, and where the set-aside text went; and the drafted headings for the owner to check, `Proof traps` and `Owner-rank` first, since a miss there lets a skill delete live code or a test that matters. List any `TODO` left.
+Report in a few lines: the tools set up; the rule files written and removed; each agent file folded, and where its facts went; any `CLAUDE.local.md` left; each skill moved; what was cut, in a phrase each; each check candidate, with the check that would enforce it; each spike write-up; the paths fixed, and those left for the owner; whether planning docs are on, the docs doc-steward wrote, and where the set-aside text went; and the drafted headings for the owner to check, `Proof traps` and `Owner-rank` first, since a miss there lets a skill delete live code or a test that matters. List any `TODO` left.
 
 End by offering what comes next, once the owner has checked the drafted headings: [bootstrap-verify](../bootstrap-verify/SKILL.md) when `.agents/skills/` holds no `verify-*` skill, and [bootstrap-ui](../bootstrap-ui/SKILL.md) when an area with screens has no `ui` or `ui-*` skill. Ask once which to run, and run nothing until the owner answers. When neither applies, skip the offer.

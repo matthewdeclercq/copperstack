@@ -28,7 +28,7 @@ A few lines, no banners:
 
 - If you skipped, why.
 - What tidy, the planning-doc audit, and doc-sync fixed, or that nothing needed it.
-- What blast radius found, the safety fact, how far it was proven, and the proof.
+- What blast radius found, the safety fact, how far it was proven, and the proof, with the evidence path when the verify skill ran.
 - What the adversarial pass caught and fixed.
 - What was checked and cleared.
 - The commits made, one line each. No hooks ran: say so in one line.

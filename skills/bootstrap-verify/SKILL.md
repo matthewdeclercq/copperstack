@@ -35,6 +35,6 @@ End with one line: upkeep is copperstack's maintain-verify skill.
 
 ## Prove
 
-The skill is a draft until each link resolves to the real folder, and it passes once, followed as written from build to cleanup, driving one feature the way a user would. After cleanup, the evidence is still there, `git status` does not show it, and nothing you started is still running.
+The skill is a draft until each link resolves to the real folder, and a subagent with a clean context, given only the skill's path, passes it once: followed as written from build to cleanup, driving one feature the way a user would. It reports each step where it had to guess or read outside the skill; each is a gap in the skill. After cleanup, the evidence is still there, `git status` does not show it, and nothing you started is still running.
 
-Name any setup step you stood in for. If a step fails, fix the skill and rerun that step. Do not weaken the path to make it pass.
+Name any setup step you stood in for. If a step fails or leaves a gap, fix the skill and have a fresh subagent rerun that step. Do not weaken the path to make it pass.
