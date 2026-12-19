@@ -10,7 +10,7 @@ disable-model-invocation: true
 
 # Prune Indirection
 
-Collapse indirection that serves one case, without changing behavior. The owner picks every cut: this code is live, so nothing here is removed on proof alone.
+Collapse indirection that serves one case, without changing behavior. This code is live, so the owner picks every cut.
 
 `AGENTS.md` headings: `Code roots` for the scope when none is given, `Proof traps` for uses a search misses, `Build & test` for the lint and test commands, `File layout` to split a fan-out on.
 
@@ -21,9 +21,9 @@ A candidate is proven by a count of one, cited as file:line:
 - An interface, protocol, or base type with one implementation.
 - A function or type that only forwards to another.
 - A parameter every caller passes the same value for, or a config key with the same value in every environment.
-- A flag with one value everywhere. Code cannot show a rollout is over: the owner confirms it.
+- A flag the owner confirms is on, or off, everywhere.
 
-Keep it when the second use is real: a test double a kept test needs, a caller outside the repo, or a use `Proof traps` names.
+Keep it when the second use is real: a test double a kept test needs, or a use `Proof traps` names.
 
 ## Loop
 
