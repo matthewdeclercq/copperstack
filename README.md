@@ -36,5 +36,6 @@ Now and then:
 - [prune-code](skills/prune-code/SKILL.md) removes dead code after proof.
 - [prune-tests](skills/prune-tests/SKILL.md) removes tests that no longer lock a live rule.
 - [prune-comments](skills/prune-comments/SKILL.md) cuts comments that restate the code or are no longer true.
+- [prune-indirection](skills/prune-indirection/SKILL.md) collapses live code that serves only one case, on the owner's pick.
 - [prune-patterns](skills/prune-patterns/SKILL.md) removes one bad pattern everywhere and adds a check so it cannot come back.
 - [maintain-verify](skills/maintain-verify/SKILL.md) updates the verify skill after the code changes.
