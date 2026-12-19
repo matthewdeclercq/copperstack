@@ -32,5 +32,7 @@ A few lines, no banners:
 - What the adversarial pass caught and fixed.
 - What was checked and cleared.
 - The commits made, one line each. No hooks ran: say so in one line.
+- The change's size: lines added and removed against the default branch, lockfiles and generated files left out.
+- Bloat seen outside the change and left alone, such as dead code, a duplicate, or a wrapper with one caller: a `prune candidate` line each, with its file:line and the prune skill that fits.
 - If this work showed a copperstack skill was wrong or missing something, or improved a repo skill copperstack also has: a `copperstack candidate` line saying what and why, without the repo-specific details.
 - End with the commit the note covers: `Shipped through <full sha>`. Uncommitted work left behind (a suspected secret, a path `Git` excludes): name it.
