@@ -11,7 +11,7 @@ disable-model-invocation: true
 
 Run in the target repo. Write one UI skill per area with screens, from `File layout` in `AGENTS.md`: `.agents/skills/ui/` when only one area has screens, else `.agents/skills/ui-<area>/` for each. Do not edit product code. Do not copy a UI skill from another repo.
 
-Link the new folder the way [bootstrap-repo](../bootstrap-repo/SKILL.md) step 5 does, for the tools `Agent tools` in `AGENTS.md` names. Missing: run bootstrap-repo first. A real file or folder at a link path may hold hand-written work: before writing, ask whether to move it into the skill's folder and build on it, or start fresh.
+Link the new folder the way [bootstrap-repo](../bootstrap-repo/SKILL.md) step 5 does, for the tools `Agent tools` in `AGENTS.md` names. Missing: run bootstrap-repo first.
 
 ## Learn
 
