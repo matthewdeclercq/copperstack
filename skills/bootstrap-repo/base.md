@@ -46,11 +46,13 @@ Follow a skill whenever its task comes up. An `AGENTS.md` heading a skill reads 
 
 Run a skill on one model; fan out only when the skill says to. A skill may say to run on a cheaper model; that model may edit as the skill allows. A skill that fans out read-only explorers runs them on a cheaper model, and keeps the orchestrator on the strongest. Explorers return findings only; the orchestrator checks each finding against the code before acting on it, and alone edits, validates, and keeps any ledger. Split only on areas the skill or an `AGENTS.md` heading names; if none does, ask. A ledger goes in the response, or in a scratch file the task names and deletes on ship. Never commit it.
 
+What a skill saves stays in that skill's folder: committed if a later run compares against it, git-ignored otherwise.
+
 ## Agent files
 
 The root `AGENTS.md` loads on every task, so it holds only what any task may need. A fact only one area needs goes in an `AGENTS.md` at the top of that area, which loads when an agent works there. Nothing this rule or the style rule already says goes in `AGENTS.md`.
 
-A folder's `README.md` lists what the folder holds and what each part does; the root one also says what the repo is and its prereqs. A runbook a person runs (cloud setup, deploys, key rotation) also goes in that folder's `README.md`; it names secrets but never holds their values, and a skill that runs it links to it instead of copying it. Everything else, such as commands and rules, goes in an `AGENTS.md`. No fact goes in both a `README.md` and an `AGENTS.md`. Leave a README alone when a skill or the build reads it as input. Measurements, test results, and cost history go in the spikes folder the doc map names; an `AGENTS.md` keeps only the rule they led to.
+A folder's `README.md` lists what the folder holds and what each part does; the root one also says what the repo is and its prereqs. A runbook a person runs (cloud setup, deploys, key rotation) also goes in that folder's `README.md`; it names secrets but never holds their values, and a skill that runs it links to it instead of copying it. Everything else, such as commands and rules, goes in an `AGENTS.md`. No fact goes in both a `README.md` and an `AGENTS.md`. Leave a README alone when a skill or the build reads it as input. A write-up of measurements, test results, or cost history goes in the spikes folder the doc map names; an `AGENTS.md` keeps only the rule it led to.
 
 ## Git
 
