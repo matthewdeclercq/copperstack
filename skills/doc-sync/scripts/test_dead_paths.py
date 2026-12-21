@@ -14,6 +14,10 @@ The second repo checks false alarms: unknown names are listed but do not fail
 the run; var/const/extension count as declarations; a tail of a real path is
 live; a glob, brace, vN, or host-name path is skipped; a real dead path still
 fails.
+
+The third repo checks git-ignored paths: a missing path under an ignored
+folder, or matching an ignored file pattern, is reported before the repo is a
+git repo and skipped after. A missing path git does not ignore still fails.
 """
 
 import subprocess
@@ -149,6 +153,30 @@ def main():
         assert code_gone == 1, (code_gone, out_gone, err_gone)
         dead_gone = out_gone.partition("Unknown names")[0]
         assert "Map/Gone.swift" in dead_gone and "Tests/Gone.swift" in dead_gone, out_gone
+
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        (root / "src").mkdir()
+        (root / "build").mkdir()
+        (root / "docs").mkdir()
+        (root / "src" / "main.py").write_text("", encoding="utf-8")
+        (root / ".gitignore").write_text("build/\n*.log\n", encoding="utf-8")
+        (root / "docs" / "build.md").write_text(
+            "Writes `build/report.html`, `build/out` and `logs/run.log`.\n"
+            "Sibling `../build/site/index.html`.\n"
+            "Gone `src/gone.py`.\n",
+            encoding="utf-8",
+        )
+
+        ignored_paths = ("build/report.html", "build/out", "logs/run.log", "../build/site/index.html")
+        code_plain, out_plain, err_plain = run(root, "--doc-folder", "docs")
+        assert code_plain == 1, (code_plain, out_plain, err_plain)
+        assert all(f": {path}\n" in out_plain for path in ignored_paths), out_plain
+
+        subprocess.run(["git", "init", "-q", str(root)], check=True)
+        code_git, out_git, err_git = run(root, "--doc-folder", "docs")
+        assert code_git == 1, (code_git, out_git, err_git)
+        assert out_git.splitlines() == ["docs/build.md:3: src/gone.py"], out_git
 
     print("ok")
 

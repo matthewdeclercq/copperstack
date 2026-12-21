@@ -27,6 +27,11 @@ it is the tail of a file or folder in the tree (Features/Map/X.swift for
 App/Sources/Features/Map/X.swift). In a git repo the tree is the files git
 tracks or would track.
 
+A missing path that git ignores is not reported: a script creates it
+(build/report.html), so whether it is on disk says nothing about the doc. The
+path is tried from --root, the doc's folder, and its area. Outside a git repo
+nothing is skipped this way.
+
 A bare type name is a backtick span that is one identifier starting with an
 uppercase letter and containing a lowercase letter. It is
 checked only when code roots are known. Bare names no code root defines are
@@ -48,6 +53,7 @@ whole, before any path is cut out of it. Exit 1 when it finds a dead path.
 
 import argparse
 import functools
+import os
 import re
 import subprocess
 import sys
@@ -125,12 +131,15 @@ def main():
                 if is_bare_type(path):
                     continue
                 if not resolves(path, doc, root, home) and path.removeprefix("./").rstrip("/") not in tails:
-                    dead.append(f"{display(doc, root)}:{n}: {path}")
+                    dead.append((f"{display(doc, root)}:{n}: {path}", ignore_candidates(path, doc, root, home)))
             if not code_roots:
                 continue
             for name in sorted({bare for span in CODE_SPAN.findall(line) if (bare := bare_type(span))}):
                 if name not in known:
                     unknown.append(f"{display(doc, root)}:{n}: {name}")
+
+    ignored = git_ignored(root, {rel for _, rels in dead for rel in rels})
+    dead = [label for label, rels in dead if not ignored.intersection(rels)]
 
     print("\n".join(dead) if dead else f"Clean: {len(files)} docs.")
     if unknown:
@@ -302,6 +311,35 @@ def resolves(path, doc, root, home):
             continue
         return True
     return False
+
+
+def ignore_candidates(path, doc, root, home):
+    rel = path.removeprefix("./")
+    slash = "/" if rel.endswith("/") else ""
+    found = []
+    for base in filter(None, (root, doc.resolve().parent, home)):
+        try:
+            found.append(Path(os.path.normpath(base / rel)).relative_to(root).as_posix() + slash)
+        except ValueError:
+            continue
+    return found
+
+
+def git_ignored(root, rels):
+    if not rels:
+        return set()
+    try:
+        proc = subprocess.run(
+            ["git", "-C", str(root), "check-ignore", "-z", "--stdin"],
+            input="\0".join(sorted(rels)).encode("utf-8"),
+            capture_output=True,
+        )
+    except OSError:
+        return set()
+    # 1 means none are ignored; anything above is no repo or a git error.
+    if proc.returncode != 0:
+        return set()
+    return {rel for rel in proc.stdout.decode("utf-8", "replace").split("\0") if rel}
 
 
 @functools.cache
