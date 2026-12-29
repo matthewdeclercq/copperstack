@@ -39,6 +39,7 @@ The docs own **intent** — product lines, priorities, constraints, how to build
 - Fixing a bug: reproduce it first, with a failing test when a cheap test path exists. A new or tightened test counts only after you see it fail: break the code it guards, run it, then restore the code.
 - A claim that something is slow, large, or costly cites a measurement.
 - After a rename, move, or delete, search the whole repo, docs and scripts included, for the old name or path.
+- After a change to what a user sees or can do, search the docs for the old behavior's words, and fix or delete each false line in the same commit.
 
 ## Skills
 
